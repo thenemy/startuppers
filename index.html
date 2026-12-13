@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StartUppers 2027</title>
+<meta name="claude:search" content="Scroll-driven 3D night city landing page for StartUppers 2027 Business Club, an 8-week founders club, in Uzbek and Russian. Visitors follow a story from a lonely online-course student to a club, claim their own plot, watch their business get built week by week, meet curators and neighbours, and apply. Navy and gold cinematic style, like an isometric city map or scrollytelling site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem('su-lang')==='ru')document.documentElement.classList.add('ru')}catch(e){}</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0012 0M12 17v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14v10H10l-5 4z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="8.5" cy="9" r="2.5"/><circle cx="15.5" cy="9" r="2.5"/><path d="M3.5 18c.6-2.8 2.6-4.5 5-4.5s4.4 1.7 5 4.5M10.5 18c.6-2.8 2.6-4.5 5-4.5s4.4 1.7 5 4.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16M4 9v11h16V9M9 20v-6h6v6"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  </defs>
+</svg>
+
+<div id="sky" aria-hidden="true"></div>
+<canvas id="city" aria-hidden="true"></canvas>
+<div id="pins" aria-live="polite"></div>
+
+<header class="bar">
+  <div class="prog"><i id="prog"></i></div>
+  <a class="brand" href="#s-sardor"><i></i>STARTUPPERS 2027 <span>Business Club</span></a>
+  <span class="act" id="act"></span>
+  <div class="lang" role="group" aria-label="Til / Язык">
+    <button type="button" data-lang="uz">UZ</button>
+    <button type="button" data-lang="ru">RU</button>
+  </div>
+  <a class="btn sm" href="#s-final"><span class="uz">Joy band qilish</span><span class="ru">Забронировать</span></a>
+</header>
+
+<main id="story">
+
+<section class="step" id="s-sardor" data-act-uz="BOSHLANISHI" data-act-ru="НАЧАЛО">
+  <div class="card">
+    <div class="eye">SARDOR</div>
+    <h1><span class="uz">3 ta onlayn kurs <em>sotib oldi</em></span><span class="ru">Купил 3 онлайн-курса</span></h1>
+    <p><span class="uz">Biznes, marketing va Instagram. Kechqurun, yolgʻiz, noutbuk oldida.</span><span class="ru">Бизнес, маркетинг и Instagram. Вечером, один, перед ноутбуком.</span></p>
+    <div class="hint"><svg><use href="#i-arrow"/></svg><span class="uz">Pastga aylantiring</span><span class="ru">Листай вниз</span></div>
+  </div>
+</section>
+
+<section class="step" id="s-weeks" data-act-uz="BOSHLANISHI" data-act-ru="НАЧАЛО">
+  <div class="card">
+    <h2><span class="uz">Hech kim natijasini <em>kutmasdi</em></span><span class="ru">Никто не ждал <em>его результата</em></span></h2>
+    <div class="wk" id="wk">
+      <div><svg><use href="#i-cal"/></svg><b><span class="uz">1-hafta</span><span class="ru">Неделя 1</span></b><small><span class="uz">hech narsa boʻlmadi</span><span class="ru">ничего не произошло</span></small></div>
+      <div><svg><use href="#i-cal"/></svg><b><span class="uz">2-hafta</span><span class="ru">Неделя 2</span></b><small><span class="uz">yana hech narsa</span><span class="ru">снова ничего</span></small></div>
+      <div class="red"><svg><path d="M9 6v12M15 6v12"/></svg><b><span class="uz">3-hafta</span><span class="ru">Неделя 3</span></b><small><span class="uz">kurs unutildi</span><span class="ru">курс забыт</span></small></div>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="s-pct" data-act-uz="BOSHLANISHI" data-act-ru="НАЧАЛО">
+  <div class="card center">
+    <div class="eye"><span class="uz">ONLAYN KURSLAR</span><span class="ru">ОНЛАЙН-КУРСЫ</span></div>
+    <div class="big">5–15<small>%</small></div>
+    <p><span class="uz">yozilganlarning shunchasi oxiriga yetkazadi.</span><span class="ru">записавшихся доходят до конца.</span></p>
+    <p class="src"><span class="uz">Manba</span><span class="ru">Источник</span>: K. Jordan (2015); Reich, Ruipérez-Valiente, Science (2019)</p>
+  </div>
+</section>
+
+<section class="step" id="s-club" data-act-uz="KLUB" data-act-ru="КЛУБ">
+  <div class="card center">
+    <h2 class="xl"><span class="uz">Kurs emas — <em>klub</em></span><span class="ru">Не курс — <em>клуб</em></span></h2>
+    <p><span class="uz">Bu yerda har juma natijangizni kutishadi va har shanba koʻrib chiqishadi. Har bir yongan deraza — oʻz biznesini qurayotgan odam.</span><span class="ru">Здесь каждую пятницу ждут твой результат и каждую субботу разбирают его. Каждое горящее окно — человек, который строит свой бизнес.</span></p>
+  </div>
+</section>
+
+<section class="step" id="s-plot" data-act-uz="UCHASTKA" data-act-ru="УЧАСТОК">
+  <div class="card">
+    <div class="eye"><span class="uz">SIZNING UCHASTKANGIZ</span><span class="ru">ТВОЙ УЧАСТОК</span></div>
+    <h2><span class="uz">Bu yerda <em>sizning biznesingiz</em> boʻladi</span><span class="ru">Здесь будет <em>твой бизнес</em></span></h2>
+    <label class="fld" for="p-name"><span class="uz">Ismingiz</span><span class="ru">Твоё имя</span>
+      <input id="p-name" maxlength="18" autocomplete="given-name" data-ph-uz="Masalan, Dilnoza" data-ph-ru="Например, Дильноза">
+    </label>
+    <div class="fld"><span class="uz">Nishangiz</span><span class="ru">Твоя ниша</span></div>
+    <div class="niches" id="niches"></div>
+    <p class="small"><span class="uz">Yozing va tanlang — uchastkadagi lavha sizniki boʻladi.</span><span class="ru">Напиши и выбери — табличка на участке станет твоей.</span></p>
+  </div>
+</section>
+
+<section class="step" id="s-w0" data-act-uz="YOʻL" data-act-ru="ПУТЬ">
+  <div class="card">
+    <div class="road" data-road="0"></div>
+    <div class="eye"><span class="uz">0-HAFTA · START</span><span class="ru">НЕДЕЛЯ 0 · СТАРТ</span></div>
+    <h2><span class="uz">Claude — sizning <em>AI-hammuassisingiz</em></span><span class="ru">Claude — твой <em>AI-сооснователь</em></span></h2>
+    <p><span class="uz">Kickoff, nisha guruhi va Claudeʼdagi «Mening biznesim» loyihasi. Har modul biznes pasportiga bitta boʻlim qoʻshadi — Demo Dayʼga u tayyor biznes-reja boʻladi.</span><span class="ru">Kickoff, нишевая группа и проект «Мой бизнес» в Claude. Каждый модуль добавляет раздел в паспорт бизнеса — к Demo Day это готовый бизнес-план.</span></p>
+  </div>
+</section>
+
+<section class="step" id="s-w12" data-act-uz="YOʻL" data-act-ru="ПУТЬ">
+  <div class="card">
+    <div class="road" data-road="1"></div>
+    <div class="eye"><span class="uz">1–2-HAFTA · TALAB, MAHSULOT, BREND</span><span class="ru">НЕДЕЛИ 1–2 · СПРОС, ПРОДУКТ, БРЕНД</span></div>
+    <h2><span class="uz">Odamlar sotib <em>oladimi?</em></span><span class="ru">Будут ли <em>покупать?</em></span></h2>
+    <p><span class="uz">15 ta intervyu va raqobatchilar xaritasi. Keyin — taklif, narx, nom va logotip.</span><span class="ru">15 интервью и карта конкурентов. Потом — оффер, цена, название и логотип.</span></p>
+    <div class="chips" data-chips="4"></div>
+  </div>
+</section>
+
+<section class="step" id="s-w34" data-act-uz="YOʻL" data-act-ru="ПУТЬ">
+  <div class="card">
+    <div class="road" data-road="2"></div>
+    <div class="eye"><span class="uz">3–4-HAFTA · QONUN, PUL, ONLAYN</span><span class="ru">НЕДЕЛИ 3–4 · ЗАКОН, ДЕНЬГИ, ОНЛАЙН</span></div>
+    <h2><span class="uz">Biznes <em>ochiladi</em></span><span class="ru">Бизнес <em>открывается</em></span></h2>
+    <p><span class="uz">Roʻyxatdan oʻtish va soliq rejimi, moliyaviy model, birinchi sotuvlar. Instagram, Telegram va toʻlov qabul qiladigan sayt.</span><span class="ru">Регистрация и налоговый режим, финмодель, первые продажи. Instagram, Telegram и сайт, который принимает оплату.</span></p>
+    <div class="chips" data-chips="8"></div>
+  </div>
+</section>
+
+<section class="step" id="s-w56" data-act-uz="YOʻL" data-act-ru="ПУТЬ">
+  <div class="card">
+    <div class="road" data-road="3"></div>
+    <div class="eye"><span class="uz">5–6-HAFTA · KONTENT VA REKLAMA</span><span class="ru">НЕДЕЛИ 5–6 · КОНТЕНТ И РЕКЛАМА</span></div>
+    <h2><span class="uz">Sizni <em>koʻrishadi</em></span><span class="ru">Тебя <em>замечают</em></span></h2>
+    <p><span class="uz">10 ta rolik — telefonda suratga olasiz yoki neyrotarmoqlar bilan qilasiz. Bepul kanallar va targetli reklama.</span><span class="ru">10 роликов — снимаешь на телефон или делаешь нейросетями. Бесплатные каналы и таргет.</span></p>
+    <div class="chips" data-chips="10"></div>
+  </div>
+</section>
+
+<section class="step" id="s-w78" data-act-uz="YOʻL" data-act-ru="ПУТЬ">
+  <div class="card">
+    <div class="road" data-road="4"></div>
+    <div class="eye"><span class="uz">7–8-HAFTA · TIZIM VA DEMO DAY</span><span class="ru">НЕДЕЛИ 7–8 · СИСТЕМА И DEMO DAY</span></div>
+    <h2><span class="uz">Sotuvlar — <em>tizimga</em></span><span class="ru">Продажи — <em>в систему</em></span></h2>
+    <p><span class="uz">CRM va voronka, hisob va soliqlar. Final — Demo Day: asoschilar va investorlar oldida 3 daqiqalik pitch.</span><span class="ru">CRM и воронка, учёт и налоги. Финал — Demo Day: питч на 3 минуты перед основателями и инвесторами.</span></p>
+    <div class="chips" data-chips="12"></div>
+  </div>
+</section>
+
+<section class="step" id="s-cycle" data-act-uz="TSIKL" data-act-ru="ЦИКЛ">
+  <div class="card">
+    <div class="eye"><span class="uz">HAR BIR MODUL</span><span class="ru">КАЖДЫЙ МОДУЛЬ</span></div>
+    <h2><span class="uz">Qoralama — <em>Claude.</em> Qaror — siz.</span><span class="ru">Черновик — <em>Claude.</em> Решение — ты.</span></h2>
+    <div class="line" id="cycle">
+      <div class="node"><i><svg><use href="#i-phone"/></svg></i><b><span class="uz">Videodars</span><span class="ru">Видеоурок</span></b><em>5–12 min</em></div>
+      <div class="node"><i><svg><use href="#i-spark"/></svg></i><b><span class="uz">Claude bilan</span><span class="ru">С Claude</span></b><em><span class="uz">qoralama</span><span class="ru">черновик</span></em></div>
+      <div class="node"><i><svg><use href="#i-people"/></svg></i><b><span class="uz">Dala ishi</span><span class="ru">Поле</span></b><em><span class="uz">faqat siz</span><span class="ru">только ты</span></em></div>
+      <div class="node"><i><svg><use href="#i-check"/></svg></i><b><span class="uz">Tekshiruv</span><span class="ru">Проверка</span></b><em><span class="uz">mezonlar</span><span class="ru">критерии</span></em></div>
+      <div class="node g"><i><svg><use href="#i-box"/></svg></i><b><span class="uz">Pasport</span><span class="ru">Паспорт</span></b><em><span class="uz">yangi boʻlim</span><span class="ru">новый раздел</span></em></div>
+    </div>
+    <p><span class="uz">Haftasiga 8–10 soat: 2–3 soat video va Claude, qolgani — intervyu, roʻyxatdan oʻtish, suratga olish.</span><span class="ru">8–10 часов в неделю: 2–3 часа видео и Claude, остальное — интервью, регистрация, съёмка.</span></p>
+  </div>
+</section>
+
+<section class="step" id="s-people" data-act-uz="ODAMLAR" data-act-ru="ЛЮДИ">
+  <div class="card">
+    <div class="eye"><span class="uz">YONINGIZDA</span><span class="ru">РЯДОМ С ТОБОЙ</span></div>
+    <h2><span class="uz">Siz <em>yolgʻiz emassiz</em></span><span class="ru">Ты <em>не один</em></span></h2>
+    <p><span class="uz">Shahardagi belgilarni bosing — har biri nima qilishini koʻring.</span><span class="ru">Нажми на метки в городе — посмотри, кто чем помогает.</span></p>
+    <div class="who" id="who"></div>
+  </div>
+</section>
+
+<section class="step" id="s-near" data-act-uz="GURUHLAR" data-act-ru="ГРУППЫ">
+  <div class="card">
+    <div class="eye"><span class="uz">NISHA GURUHLARI</span><span class="ru">НИШЕВЫЕ ГРУППЫ</span></div>
+    <h2><span class="uz">Qoʻshnilar — <em>birinchi mijozlaringiz</em></span><span class="ru">Соседи — <em>твои первые клиенты</em></span></h2>
+    <p><span class="uz">Guruhdoshlar koʻpincha bir-biriga birinchi mijoz, yetkazib beruvchi va hamkor boʻlishadi. Mahallalarni bosing.</span><span class="ru">Одногруппники часто становятся друг другу первыми клиентами, поставщиками и партнёрами. Нажимай на кварталы.</span></p>
+  </div>
+</section>
+
+<section class="step" id="s-rhythm" data-act-uz="RITM" data-act-ru="РИТМ">
+  <div class="card">
+    <div class="eye"><span class="uz">HAFTALIK RITM</span><span class="ru">РИТМ НЕДЕЛИ</span></div>
+    <h2><span class="uz">Juma — topshirish. <em>Shanba — tahlil.</em></span><span class="ru">Пятница — сдача. <em>Суббота — разбор.</em></span></h2>
+    <div class="line" id="days">
+      <div class="node"><i><svg><use href="#i-cal"/></svg></i><b><span class="uz">Dushanba</span><span class="ru">Пн</span> 09:00</b><em><span class="uz">modullar</span><span class="ru">модули</span></em></div>
+      <div class="node"><i><svg><use href="#i-mic"/></svg></i><b><span class="uz">Seshanba</span><span class="ru">Вт</span> 20:00</b><em><span class="uz">master-klass</span><span class="ru">мастер-класс</span></em></div>
+      <div class="node r"><i><svg><use href="#i-flag"/></svg></i><b><span class="uz">Juma</span><span class="ru">Пт</span> 23:59</b><em><span class="uz">topshirish</span><span class="ru">сдача</span></em></div>
+      <div class="node"><i><svg><use href="#i-chat"/></svg></i><b><span class="uz">Shanba</span><span class="ru">Сб</span> 10:00</b><em><span class="uz">tahlil</span><span class="ru">разбор</span></em></div>
+      <div class="node g"><i><svg><use href="#i-check"/></svg></i><b><span class="uz">Yakshanba</span><span class="ru">Вс</span> 20:00</b><em>status</em></div>
+    </div>
+    <p id="dayline" class="small"></p>
+  </div>
+</section>
+
+<section class="step" id="s-points" data-act-uz="BALLAR" data-act-ru="БАЛЛЫ">
+  <div class="card">
+    <div class="eye"><span class="uz">HAR BIR TOPSHIRIQ</span><span class="ru">КАЖДОЕ ЗАДАНИЕ</span></div>
+    <div class="bars">
+      <div class="g"><span><span class="uz">Birinchi marta, oʻz vaqtida</span><span class="ru">С первого раза, в срок</span></span><b>10</b><i style="--w:100%"></i></div>
+      <div class="y"><span><span class="uz">Qayta ishlagandan keyin</span><span class="ru">После доработки</span></span><b>7</b><i style="--w:70%"></i></div>
+      <div class="r"><span><span class="uz">48 soatgacha kechiksa</span><span class="ru">Опоздание до 48 часов</span></span><b>4</b><i style="--w:40%"></i></div>
+    </div>
+    <div class="bonus">
+      <div><b>+10</b><span><span class="uz">mijozdan birinchi toʻlov</span><span class="ru">первая оплата клиента</span></span></div>
+      <div><b>+3</b><span><span class="uz">boshqalarga yordam</span><span class="ru">помощь другим</span></span></div>
+    </div>
+    <h2 class="md"><span class="uz">Ballar — maqsad emas. Ular — <em>toʻxtab qolmaslik</em> uchun.</span><span class="ru">Баллы — не цель. Они — чтобы <em>не остановиться</em>.</span></h2>
+    <p class="small"><span class="uz">Har shanba — liderlar jadvali. Top-10 Demo Dayʼning asosiy sahnasiga chiqadi.</span><span class="ru">Каждую субботу — таблица лидеров. Топ-10 выходит на главную сцену Demo Day.</span></p>
+  </div>
+</section>
+
+<section class="step" id="s-rules" data-act-uz="MUDDATLAR" data-act-ru="ДЕДЛАЙНЫ">
+  <div class="card">
+    <div class="rules">
+      <div><i>1</i><span><b><span class="uz">Bitta — hayotda boʻladi</span><span class="ru">Один — в жизни бывает</span></b></span></div>
+      <div><i>2</i><span><b><span class="uz">Ketma-ket ikkita — kurator bilan qoʻngʻiroq</span><span class="ru">Два подряд — звонок куратора</span></b><small><span class="uz">birga quvib yetish rejasi</span><span class="ru">вместе составляете план догона</span></small></span></div>
+      <div><i>3</i><span><b><span class="uz">Ketma-ket uchta — tahlillar faqat yozma</span><span class="ru">Три подряд — разборы только письменно</span></b><small><span class="uz">oqimga yetib olguningizcha</span><span class="ru">пока не догонишь поток</span></small></span></div>
+    </div>
+    <h2 class="md"><span class="uz">Bu jazo emas. Bu — sizni <em>yoʻlda ushlab turadigan</em> tizim.</span><span class="ru">Это не наказание. Это система, которая <em>держит тебя на пути</em>.</span></h2>
+  </div>
+</section>
+
+<section class="step" id="s-offline" data-act-uz="OFLAYN" data-act-ru="ОФЛАЙН">
+  <div class="card">
+    <div class="eye"><span class="uz">5 TA OFLAYN UCHRASHUV</span><span class="ru">5 ОФЛАЙН-ВСТРЕЧ</span></div>
+    <h2><span class="uz">Ekrandan <em>tashqarida ham</em></span><span class="ru">И <em>вне экрана</em></span></h2>
+    <div class="line" id="offl">
+      <div class="node"><i><svg><use href="#i-people"/></svg></i><b>Kickoff</b><em><span class="uz">0-hafta</span><span class="ru">нед. 0</span></em></div>
+      <div class="node"><i><svg><use href="#i-coins"/></svg></i><b><span class="uz">Biznes-nonushta</span><span class="ru">Бизнес-завтрак</span></b><em><span class="uz">3-hafta</span><span class="ru">нед. 3</span></em></div>
+      <div class="node"><i><svg><use href="#i-phone"/></svg></i><b><span class="uz">Kontent kuni</span><span class="ru">Контент-день</span></b><em><span class="uz">5-hafta</span><span class="ru">нед. 5</span></em></div>
+      <div class="node"><i><svg><use href="#i-star"/></svg></i><b>StartUppers Night</b><em><span class="uz">6–7-hafta</span><span class="ru">нед. 6–7</span></em></div>
+      <div class="node g"><i><svg><use href="#i-flag"/></svg></i><b>Demo Day</b><em><span class="uz">8-hafta</span><span class="ru">нед. 8</span></em></div>
+    </div>
+    <p class="small"><span class="uz">Shahardagi belgilarni bosing.</span><span class="ru">Нажимай на метки в городе.</span></p>
+  </div>
+</section>
+
+<section class="step" id="s-forever" data-act-uz="KLUB" data-act-ru="КЛУБ">
+  <div class="card center">
+    <div class="eye"><span class="uz">BITIRUVDAN KEYIN</span><span class="ru">ПОСЛЕ ВЫПУСКА</span></div>
+    <h2 class="xl"><span class="uz">Oqim tugaydi. <em>Klub qoladi.</em></span><span class="ru">Поток заканчивается. <em>Клуб остаётся.</em></span></h2>
+    <div class="pills">
+      <span><svg><use href="#i-search"/></svg><span class="uz">Biznes klinikasi — har oy</span><span class="ru">Клиника бизнеса — каждый месяц</span></span>
+      <span><svg><use href="#i-people"/></svg><span class="uz">Oflayn mitap — har oy</span><span class="ru">Офлайн-митап — каждый месяц</span></span>
+      <span><svg><use href="#i-star"/></svg><span class="uz">Biznes-kecha — har chorakda</span><span class="ru">Бизнес-вечер — раз в квартал</span></span>
+      <span><svg><use href="#i-chat"/></svg><span class="uz">Yopiq chat: «Mijoz bor — kim oladi?»</span><span class="ru">Закрытый чат: «Есть клиент — кто возьмёт?»</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="s-final" data-act-uz="JOY" data-act-ru="МЕСТО">
+  <div class="fin">
+    <div class="eye">STARTUPPERS 2027 · BUSINESS CLUB</div>
+    <h2 class="xl"><span class="uz">Uchastkangizni <em>egallang</em></span><span class="ru">Займи <em>свой участок</em></span></h2>
+    <p class="lead"><span class="uz">Kickoff — 16-yanvar 2027. Demo Day — 13-mart. </span><span class="ru">Kickoff — 16 января 2027. Demo Day — 13 марта. </span><b id="days-left"></b></p>
+    <div class="plans" id="plans"></div>
+    <p class="small"><span class="uz">Bron — 300 000 soʻm · Click, Payme, Uzum, karta · boʻlib toʻlash mumkin</span><span class="ru">Бронь — 300 000 сум · Click, Payme, Uzum, карта · есть рассрочка</span></p>
+    <form class="form" id="form" novalidate>
+      <label for="f-name"><span class="uz">Ismingiz</span><span class="ru">Имя</span><input id="f-name" autocomplete="name"></label>
+      <label for="f-phone"><span class="uz">Telefon</span><span class="ru">Телефон</span><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" value="+998 "></label>
+      <label for="f-tg">Telegram<input id="f-tg" placeholder="@username"></label>
+      <label for="f-plan"><span class="uz">Tarif</span><span class="ru">Тариф</span><select id="f-plan"></select></label>
+      <button class="btn" type="submit"><span class="uz">Ariza yuborish</span><span class="ru">Отправить заявку</span></button>
+      <p class="msg" id="f-msg" role="status"></p>
+    </form>
+    <footer><span>StartUppers 2027 · Business Club by Baraka Edu</span><span><span class="uz">Toshkent</span><span class="ru">Ташкент</span></span></footer>
+  </div>
+</section>
+</main>
+
+<div class="info" id="info" role="dialog" aria-modal="false" hidden>
+  <button type="button" class="x" id="info-x" aria-label="×"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div id="info-body"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/city.js"></script>
+<script src="assets/story.js"></script>
+</body>
+</html>

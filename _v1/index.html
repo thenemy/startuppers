@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StartUppers 2027</title>
+<meta name="claude:search" content="Interactive bilingual (Uzbek and Russian) landing page for StartUppers 2027 Business Club, an 8-week startup accelerator and founders club. Visitors walk a clickable 8-week route, pick a track, explore 19 modules, try a sample AI co-founder chat, a unit-economics calculator and a business-form picker, collect points, and apply. Deep navy poster style with pink accents, like an accelerator or online course sales page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{if(localStorage.getItem('su-lang')==='ru')document.documentElement.classList.add('ru')}catch(e){}</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="StartUppers 2027">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#ff5c8a"/><path d="M9 24h6v-6h6v-6h4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 8.5l4.5 3.5L21 15.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      StartUppers <small>2027</small>
+    </a>
+    <nav aria-label="Menu">
+      <a href="#dastur"><span class="uz">Dastur</span><span class="ru">Программа</span></a>
+      <a href="#claude">Claude</a>
+      <a href="#hisob"><span class="uz">Kalkulyator</span><span class="ru">Калькулятор</span></a>
+      <a href="#narx"><span class="uz">Narxlar</span><span class="ru">Тарифы</span></a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Til / Язык">
+      <button type="button" id="l-uz" data-lang="uz">UZ</button>
+      <button type="button" id="l-ru" data-lang="ru">RU</button>
+    </div>
+    <a class="btn sm" href="#ariza"><span class="uz">Joy band qilish</span><span class="ru">Забронировать</span></a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag"><span class="uz">Akselerator va tadbirkorlar klubi · Baraka</span><span class="ru">Акселератор и клуб предпринимателей · Baraka</span></span>
+      <h1><span class="uz">2 oyda — gʻoyadan <b>birinchi mijozlargacha</b></span><span class="ru">За 2 месяца — от идеи <b>до первых клиентов</b></span></h1>
+      <p class="lead uz">Har qadamni oʻzingiz qilasiz — Claude bilan va asoschilar nazorati ostida. Yuridika, marketing, sotuv, moliya va tizim — jamoamiz yillar davomida yigʻgan butun tajriba bitta yoʻlda.</p>
+      <p class="lead ru">Каждый шаг делаешь сам — с Claude и под присмотром основателей. Юридика, маркетинг, продажи, финансы и система — весь опыт, который наша команда собирала годами, в одном пути.</p>
+      <div class="cta">
+        <a class="btn" href="#ariza"><span class="uz">Oqimga yozilish</span><span class="ru">Записаться в поток</span></a>
+        <a class="btn ghost" href="#trek"><span class="uz">Menga mosmi?</span><span class="ru">Мне подходит?</span></a>
+      </div>
+      <div class="count" id="count">
+        <strong id="days">—</strong>
+        <span><span class="uz">kun qoldi · Kickoff 16-yanvar 2027</span><span class="ru">дней до kickoff · 16 января 2027</span></span>
+        <span><span class="uz">Demo Day — 13-mart</span><span class="ru">Demo Day — 13 марта</span></span>
+      </div>
+      <div class="stats">
+        <div><b>8</b><span><span class="uz">hafta</span><span class="ru">недель</span></span></div>
+        <div><b>19</b><span><span class="uz">modul</span><span class="ru">модулей</span></span></div>
+        <div><b>96</b><span><span class="uz">dars</span><span class="ru">уроков</span></span></div>
+        <div><b>5</b><span><span class="uz">oflayn uchrashuv</span><span class="ru">офлайн-встреч</span></span></div>
+      </div>
+    </div>
+
+    <div class="route" id="route">
+      <svg id="map" viewBox="0 0 600 440" role="img" aria-label="8 haftalik yoʻl xaritasi / Карта пути на 8 недель">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3561"/><stop offset="1" stop-color="#071d35"/></linearGradient>
+          <linearGradient id="glow" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff5c8a"/><stop offset="1" stop-color="#ffb0c6"/></linearGradient>
+        </defs>
+        <rect width="600" height="440" fill="url(#sky)"/>
+        <g id="stars"></g>
+        <!-- far skyline -->
+        <path fill="#14406c" d="M0 360h30v-40h22v24h18v-58h26v40h20v-30h30v64h24v-46h18v20h28v-62h22v52h30v-28h26v38h18v-70h24v54h30v-36h24v44h26v-26h28v50h30v-60h22v42h26v-30h24v56H600v80H0z"/>
+        <!-- tv tower -->
+        <g fill="#1a4d80"><rect x="470" y="170" width="6" height="200"/><rect x="462" y="230" width="22" height="14" rx="7"/><rect x="465" y="262" width="16" height="10" rx="5"/><rect x="472" y="130" width="2" height="42"/></g>
+        <!-- mid skyline -->
+        <path fill="#0d2f55" d="M0 386h44v-36h30v22h26v-48h34v58h22v-30h38v40h30v-66h26v50h40v-24h30v36h28v-54h32v44h34v-30h26v42h36v-20h30v38h44v-28H600v80H0z"/>
+        <!-- near ground -->
+        <path fill="#061a2e" d="M0 410c120-14 220-14 320-6s200 6 280-6v42H0z"/>
+        <path id="track" d="M48 392 C 150 392, 120 300, 210 292 S 330 300, 330 230 S 410 150, 470 140 S 560 96, 556 52" fill="none" stroke="rgba(143,211,255,.45)" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <path id="prog" d="M48 392 C 150 392, 120 300, 210 292 S 330 300, 330 230 S 410 150, 470 140 S 560 96, 556 52" fill="none" stroke="url(#glow)" stroke-width="5" stroke-linecap="round"/>
+        <g id="stations"></g>
+        <g id="label" pointer-events="none"></g>
+      </svg>
+      <div class="readout" aria-live="polite">
+        <div class="top">
+          <span class="wk" id="r-wk"></span>
+          <h3 id="r-title"></h3>
+          <div class="ctrl">
+            <button class="icon" type="button" id="r-prev" aria-label="Oldingi / Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="icon" type="button" id="r-play" aria-label="Avtomatik / Авто"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <button class="icon" type="button" id="r-next" aria-label="Keyingi / Далее"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <p class="rres" id="r-res"></p>
+        <div class="mods" id="r-mods"></div>
+        <div class="rev" id="r-ev"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK -->
+<section class="band alt" id="trek">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag"><span class="uz">Ikki trek, bitta dastur</span><span class="ru">Два трека, одна программа</span></span>
+      <h2><span class="uz">Siz kimsiz?</span><span class="ru">Кто ты?</span></h2>
+      <p class="lead uz">Tanlang — dastur sizga qayerda koʻproq vaqt ajratishini koʻrsatamiz. Kursda trek M0 diagnostikasida aniqlanadi.</p>
+      <p class="lead ru">Выбери — покажем, где программа уделит тебе больше времени. На курсе трек определяется на диагностике в М0.</p>
+    </div>
+    <div class="tracks">
+      <button class="trk" type="button" data-track="A" id="trk-a">
+        <span class="big">A</span>
+        <h3><span class="uz">«Noldan»</span><span class="ru">«С нуля»</span></h3>
+        <p class="uz">Gʻoya yoki xohish bor, lekin koʻnikma va tajriba yoʻq.</p>
+        <p class="ru">Есть идея или желание, нет навыков и опыта.</p>
+      </button>
+      <button class="trk" type="button" data-track="B" id="trk-b">
+        <span class="big">B</span>
+        <h3><span class="uz">«Kasbdan»</span><span class="ru">«Из профессии»</span></h3>
+        <p class="uz">Usta yoki mutaxassis: qandolatchi, tikuvchi, barber, repetitor, buxgalter, dizayner.</p>
+        <p class="ru">Мастер или специалист: кондитер, швея, барбер, репетитор, бухгалтер, дизайнер.</p>
+      </button>
+    </div>
+    <div class="trkout empty" id="trkout">
+      <span class="uz">Trekni tanlang — bu yerda sizning shaxsiy yoʻlingiz paydo boʻladi.</span>
+      <span class="ru">Выбери трек — здесь появится твой личный маршрут.</span>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="band" id="tajriba">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag"><span class="uz">Ichida nima bor</span><span class="ru">Что внутри</span></span>
+      <h2><span class="uz">Biz oʻzimiz bosib oʻtgan hamma narsa — <b>bitta mahsulotda</b></span><span class="ru">Всё, через что мы прошли сами — <b>в одном продукте</b></span></h2>
+      <p class="lead uz">Yoʻnalishni bosing va unga qaysi modullar kirishini koʻring.</p>
+      <p class="lead ru">Нажми на направление и посмотри, какие модули в него входят.</p>
+    </div>
+    <div class="pill-grid">
+      <div class="plist" id="plist"></div>
+      <div class="pcard" id="pcard" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section class="band deep" id="dastur">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag"><span class="uz">Dastur</span><span class="ru">Программа</span></span>
+      <h2><span class="uz">19 modul. Bitta koʻnikma — bitta modul.</span><span class="ru">19 модулей. Один навык — один модуль.</span></h2>
+      <p class="lead uz">Har bir modul: 5–12 daqiqalik video, Claudeʼda amaliyot, dalada ish va juma kungi dedlayn. Kartochkani oching — darslar va qabul qilish mezonlari ichida.</p>
+      <p class="lead ru">Каждый модуль: видео 5–12 минут, практика в Claude, полевая работа и дедлайн в пятницу. Открой карточку — внутри уроки и критерии приёмки.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter"></div>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+</section>
+
+<!-- CLAUDE -->
+<section class="band" id="claude">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag"><span class="uz">«Claude-birinchi» usuli</span><span class="ru">Метод «Claude-первый»</span></span>
+      <h2><span class="uz">Sizning AI-hammuassisingiz <b>24/7 ishlaydi</b></span><span class="ru">Твой AI-сооснователь <b>работает 24/7</b></span></h2>
+      <p class="lead uz">M0da har bir talaba Claudeʼda «Mening biznesim» loyihasini ochadi. Claude kurs qoidalari va Oʻzbekiston bozorini biladi, savol beradi, lekin ishni siz uchun qilmaydi. Har modul 12 boʻlimli «Biznes pasporti»ga bitta boʻlim qoʻshadi — Demo Dayʼga u tayyor biznes-rejaga aylanadi.</p>
+      <p class="lead ru">В М0 каждый студент создаёт в Claude проект «Мой бизнес». Claude знает правила курса и рынок Узбекистана, задаёт вопросы, но не делает работу за студента. Каждый модуль добавляет раздел в «Паспорт бизнеса» из 12 частей — к Demo Day он становится готовым бизнес-планом.</p>
+    </div>
+    <div class="cl">
+      <div>
+        <p><b><span class="uz">Qahramonni tanlang va M0 diagnostikasini koʻring:</span><span class="ru">Выбери героя и посмотри диагностику М0:</span></b></p>
+        <div class="presets" id="presets"></div>
+      </div>
+      <div class="chat">
+        <div class="ch"><span class="dot">C</span><span class="uz">Mening biznesim</span><span class="ru">Мой бизнес</span><span><span class="uz">Modul 0 · Start</span><span class="ru">Модуль 0 · Старт</span></span></div>
+        <div class="msgs" id="msgs">
+          <p class="empty"><span class="uz">Chapdan qahramonni tanlang — suhbat shu yerda boshlanadi.</span><span class="ru">Выбери героя слева — диалог начнётся здесь.</span></p>
+        </div>
+        <div class="note"><span class="uz">Bu namunaviy suhbat. Kursda Claude bilan oʻz biznesingiz haqida gaplashasiz.</span><span class="ru">Это пример диалога. На курсе ты говоришь с Claude о своём бизнесе.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="band paper" id="hisob">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag"><span class="uz">M2 dan bir parcha · Unit-iqtisodiyot</span><span class="ru">Кусочек М2 · Юнит-экономика</span></span>
+      <h2><span class="uz">Maqsadingizga nechta mijoz kerak?</span><span class="ru">Сколько клиентов нужно до твоей цели?</span></h2>
+      <p class="lead uz">Slayderlarni suring. Kursda xuddi shu hisobni «salfetkada» qilasiz — keyin M6da 12 oylik moliyaviy modelga aylantirasiz.</p>
+      <p class="lead ru">Двигай ползунки. На курсе ты делаешь этот расчёт «на салфетке» — а в М6 превращаешь его в финмодель на 12 месяцев.</p>
+    </div>
+    <div class="calc">
+      <div class="inputs">
+        <div class="field">
+          <label for="c-check"><span><span class="uz">Oʻrtacha chek</span><span class="ru">Средний чек</span></span><output id="o-check"></output></label>
+          <input type="range" id="c-check" min="50000" max="3000000" step="10000" value="250000">
+        </div>
+        <div class="field">
+          <label for="c-cost"><span><span class="uz">Bitta sotuv tannarxi</span><span class="ru">Себестоимость одной продажи</span></span><output id="o-cost"></output></label>
+          <input type="range" id="c-cost" min="0" max="2000000" step="10000" value="100000">
+        </div>
+        <div class="field">
+          <label for="c-goal"><span><span class="uz">Oylik foyda maqsadi</span><span class="ru">Цель по прибыли в месяц</span></span><output id="o-goal"></output></label>
+          <input type="range" id="c-goal" min="1000000" max="50000000" step="500000" value="10000000">
+        </div>
+        <div class="field">
+          <label for="c-conv"><span><span class="uz">Suhbatdan sotuvga konversiya</span><span class="ru">Конверсия из разговора в продажу</span></span><output id="o-conv"></output></label>
+          <input type="range" id="c-conv" min="5" max="60" step="1" value="20">
+        </div>
+        <div class="field">
+          <label><span><span class="uz">Aylanmadan soliq</span><span class="ru">Налог с оборота</span></span></label>
+          <div class="seg" id="c-tax">
+            <button type="button" data-tax="1" class="on">1% · <span class="uz">Oʻzini band / YaTT</span><span class="ru">Самозанятый / ЯТТ</span></button>
+            <button type="button" data-tax="4">4% · <span class="uz">MChJ</span><span class="ru">МЧЖ</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="out" aria-live="polite">
+        <div class="huge"><span id="k-sales">—</span><small><span class="uz">ta sotuv oyiga kerak</span><span class="ru">продаж в месяц нужно</span></small></div>
+        <div class="split" id="split"><div class="c"></div><div class="t"></div><div class="p"></div></div>
+        <div class="kpis">
+          <div><b id="k-week">—</b><span><span class="uz">sotuv haftasiga</span><span class="ru">продаж в неделю</span></span></div>
+          <div><b id="k-talks">—</b><span><span class="uz">suhbat oyiga</span><span class="ru">разговоров в месяц</span></span></div>
+          <div><b id="k-margin">—</b><span><span class="uz">sotuvdan marja</span><span class="ru">маржа с продажи</span></span></div>
+        </div>
+        <p class="warn" id="k-warn"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGAL -->
+<section class="band alt" id="yuridika">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag"><span class="uz">M5 dan bir parcha · Yuridika</span><span class="ru">Кусочек М5 · Юридика</span></span>
+      <h2><span class="uz">Qaysi shaklda roʻyxatdan oʻtasiz?</span><span class="ru">В какой форме регистрироваться?</span></h2>
+      <p class="lead uz">3 ta savolga javob bering — 2026-yil qoidalari boʻyicha mos shaklni koʻrsatamiz.</p>
+      <p class="lead ru">Ответь на 3 вопроса — покажем подходящую форму по правилам 2026 года.</p>
+    </div>
+    <div class="legal">
+      <div class="qs" id="qs"></div>
+      <div>
+        <div class="forms" id="forms"></div>
+        <p class="fine"><span class="uz">Qoidalar 2026-yil noyabr holatiga. Qonunlar oʻzgaradi — kursda yakuniy tanlovni Baraka Fin Consult bilan tekshirasiz.</span><span class="ru">Правила на ноябрь 2026. Законы меняются — на курсе финальный выбор сверяешь с Baraka Fin Consult.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="band paper" id="natija">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag"><span class="uz">Demo Dayʼga sizda nima boʻladi</span><span class="ru">Что будет у тебя к Demo Day</span></span>
+      <h2><span class="uz">12 ta natija. Soʻz emas — fayllar, havolalar va pullar.</span><span class="ru">12 результатов. Не слова — файлы, ссылки и деньги.</span></h2>
+      <p class="lead uz">Belgilab chiqing: sizda hozir qaysilari bor? Qolganini 8 haftada yigʻasiz.</p>
+      <p class="lead ru">Отметь, что у тебя уже есть. Остальное соберёшь за 8 недель.</p>
+    </div>
+    <div class="meter"><b id="r-count">0/12</b><div class="track"><i id="r-bar" style="width:0"></i></div></div>
+    <div class="rgrid" id="rgrid"></div>
+  </div>
+</section>
+
+<!-- WEEK RHYTHM -->
+<section class="band" id="hafta">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag"><span class="uz">Hafta ritmi</span><span class="ru">Ритм недели</span></span>
+      <h2><span class="uz">Haftasiga 8–10 soat. Har shanba — tahlil.</span><span class="ru">8–10 часов в неделю. Каждую субботу — разбор.</span></h2>
+      <p class="lead uz">2–3 soat — video va Claude, qolgani — dalada ish: intervyu, roʻyxatdan oʻtish, suratga olish, sotuv. 10–12 talabaga bitta kurator-treker va bitta nisha mentori.</p>
+      <p class="lead ru">2–3 часа — видео и Claude, остальное — полевая работа: интервью, регистрация, съёмка, продажи. На 10–12 студентов — один куратор-трекер и один нишевой ментор.</p>
+    </div>
+    <div class="days" id="days-row" role="tablist"></div>
+    <div class="dayout" id="dayout" aria-live="polite"></div>
+
+    <div class="pts">
+      <h3><span class="uz">Ballar — xuddi oʻyindagidek</span><span class="ru">Баллы — как в игре</span></h3>
+      <div id="pts"></div>
+      <p class="fine"><span class="uz">Har shanba umumiy chatda reyting. Top-10 Demo Dayʼning asosiy sahnasida chiqadi va hamkorlardan sovgʻa oladi. Bu saytda ham ball yigʻyapsiz — pastki burchakka qarang.</span><span class="ru">Каждую субботу — таблица лидеров в общем чате. Топ-10 выступает на главной сцене Demo Day и получает призы партнёров. На этом сайте ты тоже копишь баллы — загляни в нижний угол.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- CLUB -->
+<section class="band alt" id="klub">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag"><span class="uz">Oflayn va abadiy klub</span><span class="ru">Офлайн и клуб навсегда</span></span>
+      <h2><span class="uz">Oqim tugaydi. <b>Klub qoladi.</b></span><span class="ru">Поток заканчивается. <b>Клуб остаётся.</b></span></h2>
+      <p class="lead uz">Talabalar bir-biriga mijoz, yetkazib beruvchi va hamkor boʻladi.</p>
+      <p class="lead ru">Студенты становятся друг для друга клиентами, поставщиками и партнёрами.</p>
+    </div>
+    <div class="club">
+      <div>
+        <h3 style="margin-bottom:8px"><span class="uz">Oqim davomida 5 ta oflayn uchrashuv</span><span class="ru">5 офлайн-встреч за поток</span></h3>
+        <div class="evs" id="evs"></div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:16px"><span class="uz">Bitiruvdan keyin — abadiy</span><span class="ru">После выпуска — навсегда</span></h3>
+        <div class="forever" id="forever"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="band paper" id="narx">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag"><span class="uz">Tariflar</span><span class="ru">Тарифы</span></span>
+      <h2><span class="uz">Oʻz formatingizni tanlang</span><span class="ru">Выбери свой формат</span></h2>
+    </div>
+    <div class="prices" id="prices"></div>
+    <div class="pnote">
+      <span><b><span class="uz">Bron — 300 000 soʻm</span><span class="ru">Бронь — 300 000 сум</span></b></span>
+      <span>Click · Payme · Uzum · <span class="uz">karta</span><span class="ru">карта</span></span>
+      <span><span class="uz">Boʻlib toʻlash mumkin</span><span class="ru">Есть рассрочка</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">FAQ</span>
+      <h2><span class="uz">Koʻp beriladigan savollar</span><span class="ru">Частые вопросы</span></h2>
+    </div>
+    <div class="faq" id="faqlist"></div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="band deep" id="ariza">
+  <div class="wrap apply">
+    <div class="head">
+      <span class="tag"><span class="uz">Birinchi oqim · 2027</span><span class="ru">Первый поток · 2027</span></span>
+      <h2><span class="uz">Gʻoyangiz kutib turibdi. <b>Boshlaymizmi?</b></span><span class="ru">Твоя идея ждёт. <b>Начинаем?</b></span></h2>
+      <p class="lead uz">Ariza qoldiring — menejer siz bilan bogʻlanadi, trekni aniqlashga yordam beradi va bron qilish yoʻlini tushuntiradi.</p>
+      <p class="lead ru">Оставь заявку — менеджер свяжется, поможет определиться с треком и расскажет, как забронировать место.</p>
+    </div>
+    <form class="f" id="form" novalidate>
+      <label for="f-name"><span><span class="uz">Ismingiz</span><span class="ru">Имя</span></span>
+        <input id="f-name" name="name" autocomplete="name" required data-ph-uz="Masalan, Dilnoza" data-ph-ru="Например, Дильноза">
+      </label>
+      <label for="f-phone"><span><span class="uz">Telefon</span><span class="ru">Телефон</span></span>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required value="+998 ">
+      </label>
+      <label for="f-tg"><span>Telegram</span>
+        <input id="f-tg" name="telegram" placeholder="@username">
+      </label>
+      <div class="row">
+        <label for="f-track"><span><span class="uz">Trek</span><span class="ru">Трек</span></span>
+          <select id="f-track" name="track">
+            <option value="?" data-uz="Hali bilmayman" data-ru="Пока не знаю">Hali bilmayman</option>
+            <option value="A" data-uz="A · Noldan" data-ru="A · С нуля">A · Noldan</option>
+            <option value="B" data-uz="B · Kasbdan" data-ru="B · Из профессии">B · Kasbdan</option>
+          </select>
+        </label>
+        <label for="f-plan"><span><span class="uz">Tarif</span><span class="ru">Тариф</span></span>
+          <select id="f-plan" name="plan">
+            <option value="online" data-uz="Onlayn" data-ru="Онлайн">Onlayn</option>
+            <option value="club" data-uz="Klub" data-ru="Клуб" selected>Klub</option>
+            <option value="founder" data-uz="Asoschi" data-ru="Основатель">Asoschi</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn" type="submit"><span class="uz">Ariza yuborish</span><span class="ru">Отправить заявку</span></button>
+      <div class="msg-ok" id="f-ok"></div>
+      <p class="demo" id="f-demo"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b style="color:#fff">StartUppers 2027</b> · Business Club by Baraka Edu</span>
+    <span><span class="uz">Tadbirkorlar uchun akselerator va klub · Toshkent</span><span class="ru">Акселератор и клуб для предпринимателей · Ташкент</span></span>
+  </div>
+</footer>
+
+<button class="xp" type="button" id="xp" aria-haspopup="dialog">
+  <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#e3eef6" stroke-width="5"/><circle id="xp-ring" cx="22" cy="22" r="18" fill="none" stroke="#ff5c8a" stroke-width="5" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1"/></svg>
+  <span class="lv"><span id="xp-pts">0 ball</span><small id="xp-lv"></small></span>
+</button>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="dlg"><div class="dlg" id="dlg-body"></div></dialog>
+<dialog id="qdlg"><div class="dlg" id="q-body"></div></dialog>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
