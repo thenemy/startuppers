@@ -184,6 +184,27 @@ addEventListener('resize', () => { measure(); req(); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); req(); });
 measure(); update();
 
+/* ---------- scroll cue + chapter rail ---------- */
+const cue = $("#cue"), cueN = $("#cue-n"), rail = $("#rail");
+const chapters = [];
+steps.forEach((s, k) => { const key = s.dataset.actUz; if (!chapters.length || chapters[chapters.length - 1].key !== key) chapters.push({ key, from: k, s }); });
+rail.innerHTML = chapters.map((c, j) => `<button type="button" data-ch="${j}"><span>${L(T(c.s.dataset.actUz, c.s.dataset.actRu))}</span><i></i></button>`).join("");
+const goStep = k => { const s = steps[k]; if (!s) return; const last = k === steps.length - 1; scrollTo({ top: last ? s.offsetTop : s.offsetTop + s.offsetHeight * .4 - innerHeight * .5, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+rail.addEventListener("click", e => { const b = e.target.closest("button"); if (b) goStep(chapters[+b.dataset.ch].from); });
+cue.addEventListener("click", () => goStep(Math.min(steps.length - 1, Math.floor(pos + .6) + 1)));
+let idleT = 0;
+function cueUpdate() {
+  const n = steps.length, here = Math.min(n, Math.floor(pos) + 1);
+  cueN.textContent = here + " / " + n;
+  cue.classList.toggle("gone", pos > n - 1.6);
+  const ch = chapters.reduce((a, c, j) => (c.from <= Math.floor(pos) ? j : a), 0);
+  $$("#rail button").forEach((b, j) => { b.classList.toggle("on", j === ch); b.classList.toggle("done", j < ch); });
+  cue.classList.remove("idle"); clearTimeout(idleT);
+  idleT = setTimeout(() => cue.classList.add("idle"), 2200);
+}
+addEventListener("scroll", () => requestAnimationFrame(cueUpdate), { passive: true });
+cueUpdate();
+
 /* pins follow the camera */
 if (C.ok && C.onFrame) C.onFrame(p => {
   for (const q of pins) {
