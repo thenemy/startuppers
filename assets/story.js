@@ -134,15 +134,48 @@ if (C.ok && C.anchors) {
   pin('demo', A.stage, 'Demo Day', 'flag', 9, 10);
 }
 
+document.body.classList.add('beats');
+/* ---------- extra lines that appear while scrolling ---------- */
+const NOTES = {
+  's-sardor': T('Uni hech kim tekshirmaydi. Hech kim soʻramaydi: «Xoʻsh, nima qilding?»', 'Его никто не проверяет. Никто не спросит: «Ну что, сделал?»'),
+  's-weeks': T('Muammo dangasalikda emas. Muammo — yolgʻizlikda.', 'Проблема не в лени. Проблема в одиночестве.'),
+  's-pct': T('Qolgan 85–95% — xuddi Sardor kabi.', 'Остальные 85–95% — как Сардор.'),
+  's-club': T('Bir oqim — bir shahar. Unda siz uchun ham joy bor.', 'Один поток — один город. В нём есть место и для тебя.'),
+  's-w0': T('Natija: Claudeʼda sozlangan loyiha, nisha guruhi va 8 haftalik reja.', 'Итог: настроенный проект в Claude, нишевая группа и план на 8 недель.'),
+  's-w12': T('Birinchi haftaning yagona maqsadi — hech kimga kerak boʻlmagan narsani qilmaslik.', 'Единственная цель первой недели — не сделать то, что никому не нужно.'),
+  's-w34': T('Mijozlardan pulni roʻyxatdan oʻtgandan keyin olamiz — hammasi qonuniy.', 'Деньги с клиентов берём после регистрации — всё по закону.'),
+  's-w56': T('Bitta kontent kuni — butun oyga yetadigan rolik.', 'Один контент-день — роликов на весь месяц.'),
+  's-w78': T('Demo Dayʼdan keyin qoʻlingizda: ishlayotgan biznes, 12 ta natija va 90 kunlik reja.', 'После Demo Day у тебя: работающий бизнес, 12 результатов и план на 90 дней.'),
+  's-near': T('Har bir mahalla — alohida nisha guruhi: oʻz kuratori va shanbalik tahlili.', 'Каждый квартал — своя нишевая группа: свой куратор и субботний разбор.'),
+  's-forever': T('Bitiruvchilar keyingi oqimlarga mentor boʻlib qaytishadi.', 'Выпускники возвращаются менторами в следующие потоки.')
+};
+Object.entries(NOTES).forEach(([id, t]) => { const c = $('#' + id + ' .card'); if (c) c.insertAdjacentHTML('beforeend', `<p class="note">${L(t)}</p>`); });
+
 /* ---------- scroll → story position ---------- */
 const steps = $$('#story > section');
+// beats: the eyebrow and title come first, then every other block of the card, one per bit of scroll
+const beats = steps.map(s => {
+  const c = $('.card', s); if (!c) return [];
+  const kids = [...c.children], h = kids.findIndex(k => /^H[12]$/.test(k.tagName));
+  const first = kids.slice(0, h + 1), rest = kids.slice(h + 1);
+  return [first, ...rest.map(k => [k])];
+});
+const shownBeats = steps.map(() => -1);
+function showBeats(k, n) {
+  if (shownBeats[k] === n) return;
+  const grew = n > shownBeats[k] && shownBeats[k] >= 0;
+  shownBeats[k] = n;
+  beats[k].forEach((b, j) => b.forEach(el => el.classList.toggle('b-on', j < n)));
+  if (grew && window.Sound) Sound.blip(n);
+}
 let tops = [], hs = [], vh = innerHeight;
 function measure() {
   vh = innerHeight;
   steps.forEach(s => { const c = $('.card', s); if (c) s.style.setProperty('--ch', c.offsetHeight + 'px'); });
   tops = steps.map(s => s.offsetTop); hs = steps.map(s => s.offsetHeight);
 }
-let pos = 0, active = -1, raf = 0;
+let pos = 0, active = -1, raf = 0, lastChapter = -1;
+const s0 = k => steps[k].dataset.actUz;
 const act = $('#act'), prog = $('#prog');
 function update() {
   raf = 0;
@@ -160,6 +193,13 @@ function update() {
     const s = steps[a]; act.textContent = ru() ? s.dataset.actRu : s.dataset.actUz;
     if (infoId && !(a === 11 || a === 12 || a === 16 || a === 5 || a === 9)) closeInfo();
   }
+  // reveal the active card block by block: everything is out by the middle of the scene
+  const fa = (y + vh * .5 - tops[a]) / hs[a];
+  steps.forEach((s, k) => {
+    const n = beats[k].length; if (!n) return;
+    showBeats(k, k < a ? n : k > a ? 0 : Math.min(n, 1 + Math.floor(Math.max(0, fa + .02) / .5 * (n - 1) + .0001)));
+  });
+  if (a !== lastChapter) { if (lastChapter >= 0 && window.Sound && s0(a) !== s0(lastChapter)) Sound.chime(); lastChapter = a; }
   C.center = !!steps[a].querySelector('.card.center') || a === steps.length - 1;
   const dusk = Math.max(0, Math.min(1, pos - 16.6));
   html.style.setProperty('--glow', `rgba(232,138,74,${(dusk * .55).toFixed(3)})`);
